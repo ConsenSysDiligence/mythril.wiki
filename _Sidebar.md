@@ -5,9 +5,10 @@
   - [Install from Pypi on Mac OS](Install-from-Pypi-on-Mac-OS)
   - [Install from Pypi on Ubuntu](Install-from-Pypi-on-Ubuntu)
 - [Security Analysis](Security-Analysis)
+  - [Detection Capabilities](Mythril-Detection-Capabilities)
+- [Blockchain Exploration](Blockchain-Exploration)
 - [Control Flow Graph](Control-Flow-Graph)
 - [Statespace JSON for Traceview Explorer](Statespace-JSON-for-Traceview-Explorer)
-- [Blockchain Exploration](Blockchain-Exploration)
 - [Utilities](Utilities)
 ---
 - [For Contributors](For-Contributors)

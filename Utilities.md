@@ -1,5 +1,3 @@
-## Utilities
-
 ### Disassembler
 
 Use the `-d` flag to disassemble code. The disassembler accepts a bytecode string or a contract address as its input.

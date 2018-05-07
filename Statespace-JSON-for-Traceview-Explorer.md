@@ -1,5 +1,3 @@
-## Statespace JSON for Traceview Explorer
-
 The `-j FILENAME` option dumps the statespace to json in the format that is required by the [Symbolic Trace Explorer GUI](https://github.com/ConsenSys/mythril-trace-explorer).
 
 ```bash
