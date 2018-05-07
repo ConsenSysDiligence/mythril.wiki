@@ -1,6 +1,6 @@
 ### Content
 * [Mythril Wiki](./Home.md)
-  * [Installation and Setup](./Installation.md)
+  * [Installation and Setup](Installation.md)
     + [Build the Mythril Docker Image](./mythrildocker.md)
     + [Install from Pypi on Ubuntu](./pypiubuntu.md)
     + [Install from Pypi on Mac OS](./pypimac.md)
