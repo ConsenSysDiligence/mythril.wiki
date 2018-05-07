@@ -1,5 +1,3 @@
-## Blockchain exploration
-
 If you are planning to do batch operations or use the contract search features, running a [go-ethereum](https://github.com/ethereum/go-ethereum) node is recommended. Start your local node as follows:
 
 ```bash
