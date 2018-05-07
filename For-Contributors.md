@@ -1,5 +1,3 @@
-## For developers
-
 You can find how to run tests and generate coverage reports here.
 
 ### Deployment to PyPI

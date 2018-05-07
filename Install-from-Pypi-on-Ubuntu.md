@@ -1,5 +1,3 @@
-### Install from Pypi on Ubuntu:
-
 ```bash
 $ sudo apt-get update
 $ sudo apt-get install -y software-properties-common

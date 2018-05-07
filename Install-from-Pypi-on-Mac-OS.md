@@ -1,6 +1,3 @@
-
-### Install from Pypi on Mac OS:
-
 ```bash
 $ brew update
 $ brew upgrade
