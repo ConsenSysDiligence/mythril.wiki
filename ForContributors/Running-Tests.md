@@ -1,22 +1,8 @@
-You can find how to run tests and generate coverage reports here.
-
-### Deployment to PyPI
-- Update `VERSION` constant on top of `setup.py` file to `vX.Y.Z`, where `X`,
-  `Y`, `Z` are some integers specifying the new version of the package;
-- Create Git tag with the same version name `vX.Y.Z`;
-- Push the tag to `Mythril` repo, CircleCI will take care about the rest
-  (testing, and deployment to PyPI if tests are successful).
-
-In case of mismatch between Git tag and `VERSION` in `CircleCI` deployment will
-be failed.
-
-### Running tests
-
-#### python version
+### Python Version
 
 First, make sure your python version is `3.6.x`. Some tests will fail with `3.5.x` since some generated easm code is different from `3.6.x`.
 
-#### truffle
+### Truffle
 
 In the tests, we tested the command `--truffle`, which required the `truffle` command is installed.
 
@@ -24,7 +10,7 @@ In the tests, we tested the command `--truffle`, which required the `truffle` co
 npm install -g truffle
 ```
 
-#### geth
+### geth
 
 In order to run tests and coverage reports, you need to run `geth` locally, since some tests depend on it.
 
@@ -52,7 +38,7 @@ $ geth attach
 > eth.blockNumber
 ```
 
-#### Run the tests
+### Run the tests
 
 ```bash
 pip3 install -r requirements.txt
@@ -67,7 +53,7 @@ If you think the changes are expected, you can just copy them to `outputs_expect
 
 The `./tests/testdata/outputs_current/` directory is deleted and recreated in `all_tests.sh` and `coverage_report.sh` each time.
 
-#### Generating test coverage report 
+### Generating test coverage report 
 
 ```bash
 ./coverage_report.sh

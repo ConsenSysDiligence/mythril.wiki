@@ -10,5 +10,7 @@
 - [Control Flow Graph](Control-Flow-Graph)
 - [Statespace JSON for Traceview Explorer](Statespace-JSON-for-Traceview-Explorer)
 - [Utilities](Utilities)
----
-- [For Contributors](For-Contributors)
+
+### For Contributors
+- [Deployment to PyPI](Deployment-to-PyPi)
+- [Running Tests](Running-Tests)
