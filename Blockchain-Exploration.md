@@ -21,6 +21,23 @@ If you experience syncing errors on Mac OS High Sierra, run the following comman
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 ```
 
+### Use LevelDB directly
+
+If you want to directly use the LevelDB database of your local geth instance you can do so by specifying its path with *--leveldb* option:
+
+```bash
+$ myth --leveldb ./geth/chaindata -s "code#PUSH#"
+$ myth --leveldb ./geth/chaindata -a 0xA692B965434F804BF7C39217E881F2c229befc2e --storage 0,10
+```
+
+Default geth data directories are:
+
+* Mac: `~/Library/Ethereum`
+* Linux: `~/.ethereum`
+* Windows: `%APPDATA%\Ethereum`
+
+The chaindata LevelDB is located at `<datadir>/geth/chaindata`
+
 ### Searching from the command line
 
 The search feature allows you to find contract instances that contain specific function calls and opcode sequences. It supports simple boolean expressions, such as:
