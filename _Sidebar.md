@@ -1,5 +1,6 @@
 ### Content
 - [Home](Home)
+  - [FAQ](FAQ)
 - [Installation and Setup](Installation-and-Setup)
   - [Build the Mythril Docker Image](Build-The-Docker-Image)
   - [Install from Pypi on Mac OS](Install-from-Pypi-on-Mac-OS)
