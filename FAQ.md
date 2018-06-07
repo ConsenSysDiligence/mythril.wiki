@@ -2,7 +2,7 @@
 
 *A. The line mapping for the exceptions is correct.* It follows this format:
 
-mapping(address => address[]) public instantiations`
+`mapping(address => address[]) public instantiations`
 
 If you define a dynamically sized array as a public state variable, solc automatically generates an accessor function which contains an assert to catch out-of-bounds array access.
 
