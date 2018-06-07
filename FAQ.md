@@ -1,6 +1,6 @@
 **Q. Can Docker build Mythril using Alpine as a base?**
 
-*A. Mythril is not yet compatible with Alpine, but we encourage contributions to the docs, or even an Alpine Dockerfile!.* The current Mythril dockerfile is using Ubuntu as a base.
+*A. Mythril is not yet compatible with Alpine,* but we encourage contributions to the docs, or even an Alpine Dockerfile! The current Mythril dockerfile is using Ubuntu as a base.
 
 We don't have the resources to address this right now, but would appreciate a contribution to the docs or an Alpine Dockerfile!
 
