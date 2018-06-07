@@ -1,6 +1,8 @@
 **Q. Is the line mapping for found exceptions in Laser-Ethereum correct?**
 
-*A. The line mapping for the exceptions is correct,* and follows this format:
+*A. The line mapping for the exceptions is correct.*
+
+It follows this format:
 
 `mapping(address => address[]) public instantiations`
 
