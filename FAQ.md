@@ -1,8 +1,10 @@
 **Q. Can Docker build Mythril using Alpine as a base?**
 
-*A. Mythril is not yet compatible with Alpine,* but we encourage contributions to the docs, or even an Alpine Dockerfile! The current Mythril dockerfile is using Ubuntu as a base.
+*A. Mythril is not yet compatible with Alpine.*
 
-We don't have the resources to address this right now, but would appreciate a contribution to the docs or an Alpine Dockerfile!
+We don't have the resources to address this right now, but would appreciate a contribution to the docs or even an Alpine Dockerfile! The current Mythril Dockerfile is using Ubuntu as a base.
+
+
 
 **Q. Is the line mapping for found exceptions in Laser-Ethereum correct?**
  
