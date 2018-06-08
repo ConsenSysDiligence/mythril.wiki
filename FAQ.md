@@ -1,3 +1,15 @@
+**Q. Is there a way to make the Mythril database sync only the latest blocks?** 
+
+*A. Yes, you just have to set `ContractStorage.last_block to 0.` There's no command line flag for that but the following should do it:
+```
+import os
+import transaction
+from mythril.ether.contractstorage import get_persistent_storage
+
+contract_storage, _ = get_persistent_storage(os.path.join(os.path.expanduser('~'), ".mythril"))
+contract_storage.last_block = 0
+transaction.commit() *
+```
 **Q. Can Docker build Mythril using Alpine as a base?**
 
 *A. Mythril is not yet compatible with Alpine.*
