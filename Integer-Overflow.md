@@ -1,4 +1,3 @@
-# Integer overflow
 Integer overflow vulnerabilities happen when an integer gets too big. The maximum value for an integer is 2^256 - 1, if it reaches this value it overflow and go back to 0.
 
 ## Example
