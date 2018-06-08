@@ -14,4 +14,5 @@
 
 ### For Contributors
 - [Deployment to PyPI](Deployment-to-PyPi)
+- [LASER Module](LASER-Module)
 - [Running Tests](Running-Tests)
