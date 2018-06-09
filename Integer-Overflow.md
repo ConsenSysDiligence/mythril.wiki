@@ -1,6 +1,10 @@
 Integer overflow vulnerabilities happen when an integer gets too big. The maximum value for an integer is 2^256 - 1, if it reaches this value it overflow and go back to 0.
 
-## Example
+- [Example](#example)
+- [How to fix](#how-to-fix)
+- [Sources and more information](#sources-and-more-information)
+
+### Example
 ```
 // source: https://consensys.github.io/smart-contract-best-practices/known_attacks/#integer-overflow-and-underflow
 
@@ -25,7 +29,7 @@ function transfer(address _to, uint256 _value) {
     balanceOf[_to] += _value;
 }
 ```
-## How to fix
+### How to fix
 In the example you can see that the overflow can be prevented by adding a simple statement to the requires call. Checking beforehand if the result is bigger than the original value is a simple but effective mechanism to prevent integer overflows.
 
 Another solution to this problem could be to use a construct similar to BasicMathLib:
@@ -45,7 +49,7 @@ function plus(uint256 a, uint256 b) public pure returns (bool err, uint256 res) 
 ```
 If you use a construct like this, err should be checked before using the result of the equation.
 
-## Sources and more information
+### Sources and more information
 [Consensys Smart Contract best practices](https://consensys.github.io/smart-contract-best-practices/known_attacks/#integer-overflow-and-underflow)
 
 [Basic Math Lib](https://github.com/Modular-Network/ethereum-libraries/blob/master/BasicMathLib/BasicMathLib.sol)
