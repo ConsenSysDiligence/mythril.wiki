@@ -15,3 +15,8 @@ To use them:
   $ docker run mythril/myth -dc "0x6060"
   $ docker run mythril/myth -xc aabc
   ```
+
+  Mind, to pass a file from your host machine to the dockerized Mythril, you must mount its containing folder to the container properly; e.g. for `contract.sol` file in the current working directory do:
+  ```bash
+  $ docker run -v $(pwd):/tmp mythril/myth -x /tmp/contract.sol
+  ```
