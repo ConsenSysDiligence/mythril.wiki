@@ -17,6 +17,7 @@ contract ERCProxy {
 
 ```
 is just an interface definition. When compiled with solc, it produces no runtime code.
+
 ---
 
 **Q. Is there a way to make the Mythril database sync only the latest blocks?** 
