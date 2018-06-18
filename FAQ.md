@@ -1,5 +1,9 @@
-**Q. `--fire-lasers` flag returns:** 
+**Q. `--fire-lasers` returns:** 
 *Input files do not contain any valid contracts.*
+
+A. This happens when the input contract contains only an interface definition but no actual runtime code.
+
+---
 
 **Q. Is there a way to make the Mythril database sync only the latest blocks?** 
 
