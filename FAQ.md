@@ -2,8 +2,21 @@
 
 *`Input files do not contain any valid contracts.`*
 
-A. This happens when the input contract contains only an interface definition but no actual runtime code.
+A. This message may display when the input contract contains no runtime code, even if the input code does contain an interface definition. For example:
 
+```
+pragma solidity ^0.4.18;
+
+contract ERCProxy {
+    uint256 constant public FORWARDING = 1;
+    uint256 constant public UPGRADEABLE = 2;
+
+    function proxyType() public pure returns (uint256 proxyTypeId);
+    function implementation() public view returns (address codeAddr);
+}
+
+```
+is just an interface definition. When compiled with solc, it produces no runtime code.
 ---
 
 **Q. Is there a way to make the Mythril database sync only the latest blocks?** 
