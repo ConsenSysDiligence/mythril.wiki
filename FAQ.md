@@ -2,7 +2,7 @@
 
 *`Input files do not contain any valid contracts.`*
 
-A. This message may display when the input contract contains no runtime code, even if the input code does contain an interface definition. For example:
+A. This message may display when the input contract contains no runtime code, even if the input code does contain an interface definition. For example, the following code-block:
 
 ```
 pragma solidity ^0.4.18;
@@ -16,7 +16,9 @@ contract ERCProxy {
 }
 
 ```
-is just an interface definition. When compiled with solc, it produces no runtime code.
+represents merely an interface definition. When compiled with solc, it produces no runtime code. Therefore, when using LASER-Ethereum to analyze it, it produces this message:
+
+`Input files do not contain any valid contracts.`
 
 ---
 
