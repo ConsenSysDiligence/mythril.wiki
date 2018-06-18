@@ -1,4 +1,5 @@
 **Q. `--fire-lasers` returns:** 
+
 *Input files do not contain any valid contracts.*
 
 A. This happens when the input contract contains only an interface definition but no actual runtime code.
