@@ -10,6 +10,8 @@ contract_storage, _ = get_persistent_storage(os.path.join(os.path.expanduser('~'
 contract_storage.last_block = 0
 transaction.commit() 
 ```
+---
+
 **Q. Can Docker build Mythril using Alpine as a base?**
 
 A. Mythril is not yet compatible with Alpine.
