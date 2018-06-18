@@ -1,4 +1,5 @@
-**Q. `--fire-lasers` flag returns:** *Input files do not contain any valid contracts.*
+**Q. `--fire-lasers` flag returns:** 
+*Input files do not contain any valid contracts.*
 
 **Q. Is there a way to make the Mythril database sync only the latest blocks?** 
 
