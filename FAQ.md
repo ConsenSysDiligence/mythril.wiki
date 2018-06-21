@@ -1,3 +1,40 @@
+**Q. Why does Mythril 0.18.4 produce the following false positive on public storage arrays like this one:**
+
+*FILETEXT: public_storage_array.sol*
+```
+contract Benchmark {
+    bytes32[] public STATES = [bytes32(0)];
+}
+```
+
+---
+
+```
+$ myth -x public_storage_array.sol 
+==== Exception state ====
+Type: Informational
+Contract: Unknown
+Function name: _function_0x2da83e68
+PC address: 151
+A reachable exception (opcode 0xfe) has been detected. This can be caused by type errors, division by zero, out-of-bounds array access, or assert violations. This is acceptable in most situations. Note however that `assert()` should only be used to check invariants. Use `require()` for regular input checking. 
+--------------------
+In file: public_storage_array.sol:4
+
+bytes32[] public STATES = [bytes32(0)]
+```
+A. This is a commonly reported exception, (see issue #243.)
+
+If you define a dynamically sized array as a public state variable, solc automatically generates an accessor function which contains an assert to catch out-of-bounds array access.
+
+I'm not sure if it makes sense to catch this as a false positive on the bytecode level because a reachable exception does exist. At some point, we can add static analysis on the Solidity layer that discards some of these irrelevant exceptions (but at the moment I'm not sure if we want to tackle this in the myth command line tool, or in a more lightweight tool that uses the API).
+
+**Q. If you define a dynamically sized array as a public state variable**, solc automatically generates an accessor function which contains an assert to catch out-of-bounds array access.
+
+I'm not sure if it makes sense to catch this as a false positive on the bytecode level because a reachable exception does exist. At some point, we can add static analysis on the Solidity layer that discards some of these irrelevant exceptions (but at the moment I'm not sure if we want to tackle this in the myth command line tool, or in a more lightweight tool that uses the API).
+
+Edit: For now, I propose that we add an explanation for this to the FAQ.
+
+
 **Q. `--fire-lasers` returns:** 
 
 *`Input files do not contain any valid contracts.`*
