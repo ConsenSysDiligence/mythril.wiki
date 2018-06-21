@@ -7,7 +7,6 @@ contract Benchmark {
 }
 ```
 
-
 ```
 $ myth -x public_storage_array.sol 
 ==== Exception state ====
@@ -21,7 +20,18 @@ In file: public_storage_array.sol:4
 
 bytes32[] public STATES = [bytes32(0)]
 ```
-A. This is a commonly reported exception, (see issue #243.)
+A. This is a commonly reported exception, (see issue #243.) A similar issue can occur with code like this:
+
+```
+pragma solidity ^0.4.19;
+
+contract Benchmark {
+    enum State {
+        s1
+    }
+    State public state;
+}
+```
 
 If you define a dynamically sized array as a public state variable, solc automatically generates an accessor function which contains an assert to catch out-of-bounds array access.
 
