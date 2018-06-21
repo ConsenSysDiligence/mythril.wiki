@@ -20,7 +20,7 @@ In file: public_storage_array.sol:4
 
 bytes32[] public STATES = [bytes32(0)]
 ```
-A. This is a commonly reported exception, (see issue #243.) A similar issue can occur with code like this:
+A. This is a commonly reported exception, (see issue #243.) A similar issue (returning a false positive) can occur with code like this:
 
 ```
 pragma solidity ^0.4.19;
