@@ -3,31 +3,16 @@ If you are planning to do batch operations or use the contract search features, 
 ```bash
 $ geth --syncmode fast --rpc
 ```
+Mythril allows to search geth contract database directly as well as perform other operations targeting local geth database. This enables operations like those described in the [legendary "Mitch Brenner" blog post](https://medium.com/@rtaylor30/how-i-snatched-your-153-037-eth-after-a-bad-tinder-date-d1d84422a50b) in ~~seconds~~ minutes instead of days.
 
-Mythril builds its own contract database to enable fast search operations. This enables operations like those described in the [legendary "Mitch Brenner" blog post](https://medium.com/@rtaylor30/how-i-snatched-your-153-037-eth-after-a-bad-tinder-date-d1d84422a50b) in ~~seconds~~ minutes instead of days. Unfortunately, the initial sync process is slow. You don't need to sync the whole blockchain right away though: If you abort the syncing process with `ctrl+c`, it will be auto-resumed the next time you run the `--init-db` command.
+The default behavior is to search contracts with a non-zero balance.
+You can disable this behavior with the ``--search-all`` flag. You may also use geth database directly instead of using IPC/RPC APIs by specifying ``--leveldb`` flag. This is useful because the search will return hashed addresses which will not be accepted by IPC/RPC APIs.
+Default database operations will target default geth data directory on your system. You may edit the generated configuration at ``~/.mythril/config.ini`` or you may supply ``--leveldb-dir <PATH>`` parameter in the commandline  
 
-```bash
-$ myth --init-db
-Starting synchronization from latest block: 4323706
-Processing block 4323000, 3 individual contracts in database
-(...)
-```
-
-Note that only contracts with non-zero balance are added to the database.
-
-If you experience syncing errors on Mac OS High Sierra, run the following command before starting the sync:
-
-```
-export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-```
-
-### Use LevelDB directly
-
-If you want to directly use the LevelDB database of your local geth instance you can do so by specifying its path with *--leveldb* option:
 
 ```bash
-$ myth --leveldb ./geth/chaindata -s "code#PUSH#"
-$ myth --leveldb ./geth/chaindata -a 0xA692B965434F804BF7C39217E881F2c229befc2e --storage 0,10
+$ myth --leveldb-dir ./geth/chaindata -s "code#PUSH#"
+$ myth --leveldb-dir ./geth/chaindata -a 0xA692B965434F804BF7C39217E881F2c229befc2e --storage 0,10
 ```
 
 Default geth data directories are:
@@ -44,8 +29,9 @@ The search feature allows you to find contract instances that contain specific f
 
 ```bash
 $ myth --search "func#changeMultisig(address)#"
-$ myth --search "code#PUSH1 0x50,POP#"
+$ myth --search "code#PUSH1 0x50,POP#" --search-all
 $ myth --search "func#changeMultisig(address)# and code#PUSH1 0x50#"
+$ myth --search "code#PUSH#" --leveldb-dir ~/.ethereum/rinkeby/geth/chaindata
 ```
 
 ### Reading contract storage
