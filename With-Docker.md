@@ -20,3 +20,10 @@ To use them:
   ```bash
   $ docker run -v $(pwd):/tmp mythril/myth -x /tmp/contract.sol
   ```
+  
+  If you want to run mythril on a truffle project then you need to move to the working directory through docker and then execute it.
+  
+   ```bash
+   $ docker run -v $(pwd):/tmp -w "/tmp/" mythril/myth --truffle
+   ```
+
