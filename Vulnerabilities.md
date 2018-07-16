@@ -1,0 +1,7 @@
+- [Integer Overflow](https://github.com/ConsenSys/mythril/wiki/Integer-Overflow) &ndash; Addition of two values resulting in a value that is too big
+- [Integer Underflow](wikiurl) &ndash; Subtraction resulting in a value smaller than 0
+- [Unused return value](wikiurl) &ndash; The returnvalue of a call is not checked
+- [Delegate call](wikiurl) &ndash; A delegate call is used
+- [Dependence on predictable variable](wikiurl) &ndash; The contract uses predictable variables
+- [Depricated operations](wikiurl) &ndash; Deprecated operations are used
+- [Ethereum send](wikiurl) &ndash; There are calls that allow a user to send ether to an user controlled address
