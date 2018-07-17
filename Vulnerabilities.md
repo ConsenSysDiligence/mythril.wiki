@@ -5,3 +5,9 @@
 - [Dependence on predictable variable](wikiurl) &ndash; The contract uses predictable variables
 - [Depricated operations](wikiurl) &ndash; Deprecated operations are used
 - [Ethereum send](wikiurl) &ndash; There are calls that allow a user to send ether to an user controlled address
+- [Reachable exception](wikiurl) &ndash; Mythril found a reachable exception
+- [External call](wikiurl) &ndash; A call to an external contract was found
+- [Multiple sends](wikiurl) &ndash; There are multiple sends in one transaction
+- [Reachable suicide](wikiurl) &ndash; It is possible to reach a suicide instruction
+- [Transaction order dependence](wikiurl) &ndash; There are money flows that are dependent on transaction ordering
+- [Unchecked return value](wikiurl) &ndash; A return value of a call has not been checked
