@@ -1,4 +1,14 @@
-Integer overflow vulnerabilities happen when an integer gets too big. The maximum value for an integer is 2^256 - 1, if it reaches this value it overflow and go back to 0.
+Integer overflow vulnerabilities occur when a computed value is too large for the type attached to the value. 
+
+The maximum value of _any_ integer is 2^256 - 1. However if the maximum value of the type used to represent the computation is smaller, an overflow can occur on values less than 2^256. 
+
+In the most trivial cases, Solidty will warn when a value is to large for the type that needs to represent it.
+
+There has been discussion on whether Solidity should guard against overflows more generally, such as by generating range checking code, and that approach has been rejected. The current thinking is that if overflow detection is too be is done, it should be done inside the EVM. However currently overflow is not detected in EVM execution.
+
+The only EVM operations that can cause overflow are "add" or "multiplication" instructions. All of these operations currently use modulo arithmetic, and are oblivious to overflow. So 2^256 is equivalent to 0 regardless of what type is attached to a computation.
+
+Currently Mythril does not detect overflows on values less than 2^256.
 
 - [Example](#example)
 - [How to fix](#how-to-fix)
@@ -6,13 +16,13 @@ Integer overflow vulnerabilities happen when an integer gets too big. The maximu
 
 ### Example
 
-source: Ethereum Smart Contract Best Practices, [Integer Overflow and Underflow](https://consensys.github.io/smart-contract-best-practices/known_attacks/#integer-overflow-and-underflow)
+_source:_ Ethereum Smart Contract Best Practices, [Integer Overflow and Underflow](https://consensys.github.io/smart-contract-best-practices/known_attacks/#integer-overflow-and-underflow)
 
 ```solidity
 mapping (address => uint256) public balanceOf;
 
 // INSECURE
-function transfer(address _to, uint256 _value) {
+function transfer(address _to, uint256 _value) public {
     /* Check if sender has balance */
     require(balanceOf[msg.sender] >= _value);
     /* Add and subtract new balances */
@@ -21,7 +31,7 @@ function transfer(address _to, uint256 _value) {
 }
 
 // SECURE
-function transfer(address _to, uint256 _value) {
+function transfer(address _to, uint256 _value) public {
     /* Check if sender has balance and for overflows */
     require(balanceOf[msg.sender] >= _value && balanceOf[_to] + _value >= balanceOf[_to]);
 
@@ -36,7 +46,7 @@ In the example you can see that the overflow can be prevented by adding a simple
 
 Another solution to this problem could be to use a construct similar to BasicMathLib:
 
-source: github `ethereum-libraries/BasicMathLib/`[`BasicMathLib.sol`](https://github.com/Modular-Network/ethereum-libraries/blob/master/BasicMathLib/BasicMathLib.sol)
+_source:_ github `ethereum-libraries/BasicMathLib/`[`BasicMathLib.sol`](https://github.com/Modular-Network/ethereum-libraries/blob/master/BasicMathLib/BasicMathLib.sol)
 
 ```solidity
 
