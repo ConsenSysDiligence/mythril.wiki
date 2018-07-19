@@ -6,7 +6,7 @@ In the most trivial cases, Solidity will warn when a value is to large for the t
 
 There has been discussion on whether Solidity should guard against overflows more generally, such as by generating range checking code, and that approach has been rejected. The current thinking is that if overflow detection is too be is done, it should be done inside the EVM. However currently overflow is not detected in EVM execution.
 
-The only EVM operations that can cause overflow are "add" or "multiplication" instructions. All of these operations currently use modulo arithmetic, and are oblivious to overflow. So 2^256 is equivalent to 0 regardless of what type is attached to a computation.
+The only EVM operations that can cause overflow are "add", "multiplication", and "exponentiation" instructions. All of these operations currently use modulo arithmetic, and are oblivious to overflow. So 2^256 is equivalent to 0 regardless of what type is attached to a computation.
 
 Currently Mythril does not detect overflows on values less than 2^256.
 
