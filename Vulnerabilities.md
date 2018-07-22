@@ -1,5 +1,5 @@
 - [Integer Overflow](https://github.com/ConsenSys/mythril/wiki/Integer-Overflow) &ndash; Addition of two values resulting in a value that is too big
-- [Integer Underflow](wikiurl) &ndash; Subtraction resulting in a value smaller than 0 on an unsigned integer variable.
+- [Integer Underflow](https://github.com/ConsenSys/mythril/wiki/Integer-Underflow) &ndash; Subtraction resulting in a value smaller than 0 on an unsigned integer variable.
 - [Unused return value](wikiurl) &ndash; The returnvalue of a call is not checked
 - [Delegate call](wikiurl) &ndash; A delegate call is used
 - [Dependence on predictable variable](wikiurl) &ndash; The contract uses predictable variables
