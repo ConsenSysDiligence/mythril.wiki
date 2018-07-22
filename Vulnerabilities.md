@@ -1,5 +1,5 @@
-- [Integer Overflow](https://github.com/ConsenSys/mythril/wiki/Integer-Overflow) &ndash; Addition of two values resulting in a value that is too big
-- [Integer Underflow](https://github.com/ConsenSys/mythril/wiki/Integer-Underflow) &ndash; Subtraction resulting in a value smaller than 0 on an unsigned integer variable.
+- [Integer Overflow](https://github.com/ConsenSys/mythril/wiki/Integer-Overflow) &ndash; When a value greater than (2²⁵⁶)&ndash;1 is ascribed to a variable in the EVM.
+- [Integer Underflow](https://github.com/ConsenSys/mythril/wiki/Integer-Underflow) &ndash; When a value less than zero is ascribed to a variable of the type unsigned integer.
 - [Unused return value](wikiurl) &ndash; The returnvalue of a call is not checked
 - [Delegate call](wikiurl) &ndash; A delegate call is used
 - [Dependence on predictable variable](wikiurl) &ndash; The contract uses predictable variables
