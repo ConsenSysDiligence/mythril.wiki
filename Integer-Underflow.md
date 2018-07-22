@@ -1,5 +1,5 @@
 **Integer Underflow** is one of the types vulnerabilities Mythril detects. Integer underflow vulnerabilities occur when a computed value is too small to be represented in the EVM's memory. 
-As an example, if you subtract `1` from a `uint8` variable storing a `0` value, that will result in the number `255`.[**¹**](https://blog.sigmaprime.io/solidity-security.html#ouflow)
+As an example, if you subtract `1` from a `uint8` variable storing a `0` value, that will result in the number `255`,[**¹**](https://blog.sigmaprime.io/solidity-security.html#ouflow) and an underflow will have occurred.
 
 Integer underflow may be avoided by using a library that, after performing arithmetic, checks the value in question before returning it. One example of this type of library is the [**Basic Math Library**](https://github.com/Modular-Network/ethereum-libraries/blob/master/BasicMathLib/BasicMathLib.sol) from Zeppelin. Here is the appropriate code excerpt from that library:
 
