@@ -20,7 +20,7 @@ As you can see this is a simple example where you can send eth from an internal 
 ## How to fix
 This can easily be fixed by checking the value, and adding some kind of error handling:
 ```
-// INSECURE
+// Secure
 function send(address _to, uint256 _value) public {
     /* Check if sender has balance and for overflows */
     require(balanceOf[msg.sender] >= _value);
