@@ -1,4 +1,4 @@
-Mythril Classic is a security analysis tool for Ethereum smart contracts. It was
+Mythril is a security analysis tool for EVM smart contracts. It was
 [introduced at HITBSecConf 2018](https://github.com/b-mueller/smashing-smart-contracts/blob/master/smashing-smart-contracts-1of1.pdf).
 
 Mythril Classic detects a range of [security issues](Mythril-Detection-Capabilities),
